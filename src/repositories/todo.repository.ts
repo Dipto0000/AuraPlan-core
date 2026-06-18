@@ -2,12 +2,6 @@ import { BaseRepository } from "./base.repository.js";
 import { SQL } from "../database/queries.js";
 import type { Todo, CreateTodoDTO, UpdateTodoDTO } from "../types/todo.js";
 
-/**
- * Repository for `todos` — the only concrete repository in this project.
- *
- * Inherits the abstract CRUD contract from BaseRepository and implements
- * every method with parameterised SQL queries against the singleton pool.
- */
 export class TodoRepository extends BaseRepository<Todo, CreateTodoDTO, UpdateTodoDTO> {
   async create(data: CreateTodoDTO): Promise<Todo> {
     const result = await this.executeQuery<Todo>(SQL.INSERT_TODO, [

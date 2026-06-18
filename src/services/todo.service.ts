@@ -3,16 +3,8 @@ import { TodoFactory } from "../factories/todo.factory.js";
 import { AppError } from "../errors.js";
 import type { CreateTodoDTO, UpdateTodoDTO, Todo, PaginatedResult } from "../types/todo.js";
 
-/**
- * Business-logic layer for the Todo domain.
- *
- * Sits between the HTTP routes (presentation) and the repository
- * (persistence). Keeps routes thin and testable — all decisions,
- * validations, and orchestrations happen here.
- */
 export class TodoService {
   constructor(private readonly repository: TodoRepository) {
-    /* injection-ready: could swap repository implementations here */
   }
 
   async create(dto: CreateTodoDTO): Promise<Todo> {
@@ -54,8 +46,6 @@ export class TodoService {
       throw new AppError(404, "Todo not found");
     }
   }
-
-  // ── Private helpers ──────────────────────────────────────────────────
 
   #validateAndSanitise(dto: CreateTodoDTO): CreateTodoDTO {
     const title = dto.title?.trim();

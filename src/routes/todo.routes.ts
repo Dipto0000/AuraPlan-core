@@ -7,15 +7,9 @@ import type { CreateTodoDTO, UpdateTodoDTO } from "../types/todo.js";
 
 const router = Router();
 
-// ── Dependency wiring ──────────────────────────────────────────────────
-// In a larger app this would be done by a DI container. For AuraPlan Core
-// we wire it manually.
 const repository = new TodoRepository();
 const service = new TodoService(repository);
 
-// ── Routes ─────────────────────────────────────────────────────────────
-
-/** POST /api/todos — Create a new todo. */
 router.post("/", async (req: Request, res: Response, next: NextFunction) => {
   try {
     const dto: CreateTodoDTO = req.body;
@@ -26,7 +20,6 @@ router.post("/", async (req: Request, res: Response, next: NextFunction) => {
   }
 });
 
-/** GET /api/todos — List todos (paginated). */
 router.get("/", async (req: Request, res: Response, next: NextFunction) => {
   try {
     const page = Number(req.query.page) || 1;
@@ -38,7 +31,6 @@ router.get("/", async (req: Request, res: Response, next: NextFunction) => {
   }
 });
 
-/** GET /api/todos/:id — Get a single todo by ID. */
 router.get("/:id", async (req: Request, res: Response, next: NextFunction) => {
   try {
     const id = Number(req.params.id);
@@ -53,7 +45,6 @@ router.get("/:id", async (req: Request, res: Response, next: NextFunction) => {
   }
 });
 
-/** PUT /api/todos/:id — Update a todo. */
 router.put("/:id", async (req: Request, res: Response, next: NextFunction) => {
   try {
     const id = Number(req.params.id);
@@ -69,7 +60,6 @@ router.put("/:id", async (req: Request, res: Response, next: NextFunction) => {
   }
 });
 
-/** DELETE /api/todos/:id — Delete a todo. */
 router.delete("/:id", async (req: Request, res: Response, next: NextFunction) => {
   try {
     const id = Number(req.params.id);

@@ -1,4 +1,4 @@
-# AuraPlan Core ✨
+# AuraPlan Core
 
 A minimal todo app backend built with **TypeScript + Express.js + PostgreSQL**.
 
@@ -44,14 +44,13 @@ src/
 
 ### 1. Prerequisites
 
-- **Node.js** ≥ 22
-- **PostgreSQL** ≥ 16 (local, Docker, or cloud)
+- **Node.js** >= 22
+- **PostgreSQL** >= 16 (local, Docker, or cloud)
 
 ### 2. Set up environment
 
 ```bash
 cp .env.example .env
-# Edit .env with your PostgreSQL credentials
 ```
 
 ### 3. Install dependencies
@@ -128,7 +127,3 @@ CREATE TABLE todos (
 | `npm start`          | Run compiled JS            |
 | `npm run migrate`    | Run database migrations    |
 | `npm run typecheck`  | Type-check without emitting |
-
----
-
-*Built for learning 🎓 — OOP patterns + raw PostgreSQL in action.*

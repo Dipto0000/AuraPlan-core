@@ -1,11 +1,4 @@
-/**
- * All SQL query strings live here rather than being scattered across
- * repository files. This keeps the SQL visible, reviewable, and easy to
- * tune without touching application logic.
- */
 export const SQL = {
-  // ── Todos ────────────────────────────────────────────────────────────
-
   CREATE_TODOS_TABLE: `
     CREATE TABLE IF NOT EXISTS todos (
       id          SERIAL        PRIMARY KEY,

@@ -5,8 +5,6 @@ import { errorHandler } from "./middlewares/error.middleware.js";
 import apiRoutes from "./routes/index.js";
 
 async function main(): Promise<void> {
-  // ── Database ───────────────────────────────────────────────────────────
-  // Verify the connection and run pending schema migrations on startup.
   try {
     DatabaseConnection.getInstance();
     await runMigrations();
@@ -15,36 +13,29 @@ async function main(): Promise<void> {
     console.error(err);
   }
 
-  // ── Express ────────────────────────────────────────────────────────────
   const app = express();
 
-  // Body parsing
   app.use(express.json());
   app.use(express.urlencoded({ extended: true }));
 
-  // Health check (no DB required)
   app.get("/health", (_req, res) => {
     res.json({ status: "ok", app: "AuraPlan Core", timestamp: new Date().toISOString() });
   });
 
-  // API routes
   app.use("/api", apiRoutes);
 
-  // Global error handler (must be registered last)
   app.use(errorHandler);
 
-  // ── Start ──────────────────────────────────────────────────────────────
   const { port, nodeEnv } = config.server;
 
   app.listen(port, () => {
-    console.log(`\n  ✨ AuraPlan Core v1.0.0`);
-    console.log(`  ⚡ Listening on http://localhost:${port}`);
-    console.log(`  🌱 Environment: ${nodeEnv}\n`);
+    console.log(`\n  AuraPlan Core v1.0.0`);
+    console.log(`  Listening on http://localhost:${port}`);
+    console.log(`  Environment: ${nodeEnv}\n`);
   });
 
-  // ── Graceful shutdown ──────────────────────────────────────────────────
   const shutdown = async (signal: string) => {
-    console.log(`\n[APP] Received ${signal} — shutting down gracefully…`);
+    console.log(`\n[APP] Received ${signal} — shutting down gracefully`);
     await DatabaseConnection.end();
     process.exit(0);
   };
